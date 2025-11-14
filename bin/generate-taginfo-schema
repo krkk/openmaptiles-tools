@@ -1,0 +1,29 @@
+#!/usr/bin/env python
+"""
+Usage:
+  generate-taginfo-schema <tileset-or-layer-file>
+  generate-taginfo-schema --help
+  generate-taginfo-schema --version
+
+  <tileset-or-layer-file>   If tileset file is given, will create one dir per layer
+                            in the output directory.
+
+Options:
+  --help                Show this screen.
+  --version             Show version.
+"""
+
+from docopt import docopt
+
+import openmaptiles
+from openmaptiles.taginfo import TaginfoSchema
+
+
+def main(args):
+    exit(TaginfoSchema(
+        args['<tileset-or-layer-file>'],
+    ).run())
+
+
+if __name__ == '__main__':
+    main(docopt(__doc__, version=openmaptiles.__version__))
